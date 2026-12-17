@@ -4,5 +4,8 @@
     "create_nerfed_drills.configuration.onlyNerfDrills": "Only Nerf Mechanical Drills?",
     "create_nerfed_drills.configuration.nerfSubLevelDrills": "Nerf Drills on Aeronautics Sublevels?",
     "create_nerfed_drills.configuration.dimensionSpeedMultipliers": "Per-Dimension Breaking Speed Multipliers",
-    "create_nerfed_drills.configuration.dimensionDropChances": "Per-Dimension Drop Chance Multipliers"
+    "create_nerfed_drills.configuration.dimensionDropChances": "Per-Dimension Drop Chance Multipliers",
+    "create_nerfed_drills.configuration.dropNerfExclusions": "Blocks Whose Drops Are Never Nerfed",
+    "create_nerfed_drills.configuration.onlyNerfListedDrops": "Only Nerf Drops of Listed Blocks?",
+    "create_nerfed_drills.configuration.dropNerfOnlyList": "Only Nerf Drops of These Blocks"
 }

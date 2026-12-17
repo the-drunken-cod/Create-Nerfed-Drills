@@ -85,7 +85,7 @@ public abstract class BlockBreakingKineticBlockEntityMixin {
     @WrapOperation(method = "onBlockBroken", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/foundation/utility/BlockHelper;destroyBlock(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;FLjava/util/function/Consumer;)V"))
     private void createNerfedDrills$filterDrops(Level level, BlockPos pos, float effectChance,
             Consumer<ItemStack> original, Operation<Void> operation, BlockState stateToBreak) {
-        if (!createNerfedDrills$shouldNerf()) {
+        if (!createNerfedDrills$shouldNerf() || !NeoForgeConfigHelper.SERVER.shouldNerfDropsOf(stateToBreak)) {
             operation.call(level, pos, effectChance, original);
             return;
         }

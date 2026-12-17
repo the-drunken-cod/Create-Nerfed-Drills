@@ -2,8 +2,12 @@ package com.drunkencod.create_nerfed_drills.config;
 
 import java.util.List;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -49,6 +53,9 @@ public class NeoForgeConfigHelper {
         public final ModConfigSpec.BooleanValue nerfSubLevelDrills;
         public final ModConfigSpec.ConfigValue<List<? extends String>> dimensionSpeedMultipliers;
         public final ModConfigSpec.ConfigValue<List<? extends String>> dimensionDropChances;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> dropNerfExclusions;
+        public final ModConfigSpec.BooleanValue onlyNerfListedDrops;
+        public final ModConfigSpec.ConfigValue<List<? extends String>> dropNerfOnlyList;
 
         ServerConfig(ModConfigSpec.Builder builder) {
             breakingSpeedMultiplier = builder
@@ -85,6 +92,63 @@ public class NeoForgeConfigHelper {
                     .comment("Per-dimension overrides for breakingDropChance.", dimFormatLine)
                     .defineListAllowEmpty("dimensionDropChances", List::of,
                             () -> "minecraft:the_nether=1.0", ServerConfig::isValidEntry);
+
+            String blockFormatLine = "Entries are block ids (e.g. \"minecraft:diamond_ore\") or block tags with a # prefix (e.g. \"#c:ores\"). Unknown ids/tags are ignored.";
+
+            dropNerfExclusions = builder
+                    .comment(
+                            "Blocks whose drops are never nerfed: they drop exactly as in vanilla + Create, regardless of breakingDropChance and dimension overrides. Only affects drop chance, not breaking speed.",
+                            "Takes priority over dropNerfOnlyList.", blockFormatLine)
+                    .defineListAllowEmpty("dropNerfExclusions", List::of,
+                            () -> "#c:ores", ServerConfig::isValidBlockEntry);
+
+            onlyNerfListedDrops = builder
+                    .comment(
+                            "If true, ONLY the blocks matching dropNerfOnlyList have their drops nerfed; everything else drops as in vanilla + Create.",
+                            "An empty dropNerfOnlyList then means no drops are nerfed at all.")
+                    .define("onlyNerfListedDrops", false);
+
+            dropNerfOnlyList = builder
+                    .comment("The only blocks whose drops get nerfed. Only used if onlyNerfListedDrops is true.",
+                            blockFormatLine)
+                    .defineListAllowEmpty("dropNerfOnlyList", List::of,
+                            () -> "#c:ores", ServerConfig::isValidBlockEntry);
+        }
+
+        /**
+         * Whether the drops of the given (about to be broken) block should be nerfed.
+         */
+        public boolean shouldNerfDropsOf(BlockState state) {
+            if (matches(dropNerfExclusions.get(), state))
+                return false;
+            if (onlyNerfListedDrops.getAsBoolean())
+                return matches(dropNerfOnlyList.get(), state);
+            return true;
+        }
+
+        private static boolean matches(List<? extends String> entries, BlockState state) {
+            if (entries.isEmpty())
+                return false;
+            ResourceLocation blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            for (String raw : entries) {
+                String entry = raw.trim();
+                boolean tag = entry.startsWith("#");
+                ResourceLocation id = ResourceLocation.tryParse(tag ? entry.substring(1).trim() : entry);
+                if (id == null)
+                    continue;
+                if (tag ? state.is(TagKey.create(Registries.BLOCK, id)) : id.equals(blockId))
+                    return true;
+            }
+            return false;
+        }
+
+        private static boolean isValidBlockEntry(Object o) {
+            if (!(o instanceof String s))
+                return false;
+            s = s.trim();
+            if (s.startsWith("#"))
+                s = s.substring(1).trim();
+            return ResourceLocation.tryParse(s) != null;
         }
 
         /**

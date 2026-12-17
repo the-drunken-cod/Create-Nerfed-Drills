@@ -1,3 +1,9 @@
+## 1.5.0
+- Added `dropNerfExclusions`, a list of block ids or `#`-prefixed block tags whose drops are never nerfed (they drop as in vanilla + Create). Only affects drop chance, not breaking speed.
+- Added `onlyNerfListedDrops` (disabled by default) and `dropNerfOnlyList`, which restrict the drop nerf to *only* the listed blocks. The exclusion list takes priority; an empty only-list nerfs nothing.
+
+<br>
+
 ## 1.4.0
 - Added a config toggle (`nerfSubLevelDrills`, enabled by default) to also nerf Mechanical Drills placed on [Create: Aeronautics](https://modrinth.com/mod/create-aeronautics) sublevels. Rock Crushing Wheels will only be affected by the drop chance, since they're better balanced overall.
 

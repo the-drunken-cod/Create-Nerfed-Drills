@@ -4,5 +4,8 @@
     "create_nerfed_drills.configuration.onlyNerfDrills": "Nur Mechanische Bohrer einschränken?",
     "create_nerfed_drills.configuration.nerfSubLevelDrills": "Bohrer auf Aeronautics-Subleveln einschränken?",
     "create_nerfed_drills.configuration.dimensionSpeedMultipliers": "Abbaugeschwindigkeits-Multiplikatoren pro Dimension",
-    "create_nerfed_drills.configuration.dimensionDropChances": "Drop-Wahrscheinlichkeits-Multiplikatoren pro Dimension"
+    "create_nerfed_drills.configuration.dimensionDropChances": "Drop-Wahrscheinlichkeits-Multiplikatoren pro Dimension",
+    "create_nerfed_drills.configuration.dropNerfExclusions": "Blöcke, deren Drops nie eingeschränkt werden",
+    "create_nerfed_drills.configuration.onlyNerfListedDrops": "Nur Drops aufgelisteter Blöcke einschränken?",
+    "create_nerfed_drills.configuration.dropNerfOnlyList": "Nur Drops dieser Blöcke einschränken"
 }

@@ -57,7 +57,8 @@ public abstract class BlockBreakingMovementBehaviourMixin {
     @WrapOperation(method = "destroyBlock", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/foundation/utility/BlockHelper;destroyBlock(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;FLjava/util/function/Consumer;)V"))
     private void createNerfedDrills$filterDrillDrops(Level level, BlockPos pos, float effectChance,
             Consumer<ItemStack> original, Operation<Void> operation, MovementContext context, BlockPos breakingPos) {
-        if (NeoForgeConfigHelper.SERVER.onlyNerfDrills.get() && !((Object) this instanceof DrillMovementBehaviour)) {
+        if ((NeoForgeConfigHelper.SERVER.onlyNerfDrills.get() && !((Object) this instanceof DrillMovementBehaviour))
+                || !NeoForgeConfigHelper.SERVER.shouldNerfDropsOf(level.getBlockState(pos))) {
             operation.call(level, pos, effectChance, original);
             return;
         }
